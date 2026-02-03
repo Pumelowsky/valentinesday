@@ -41,8 +41,14 @@ function App() {
 
   const handleNoMouseEnter = () => {
     // Move the button to a random position when mouse gets near
-    const maxX = window.innerWidth - 200
-    const maxY = window.innerHeight - 100
+    // Use dynamic offsets based on viewport size for better responsiveness
+    const buttonWidth = 200
+    const buttonHeight = 100
+    const offsetX = Math.min(buttonWidth, window.innerWidth * 0.2)
+    const offsetY = Math.min(buttonHeight, window.innerHeight * 0.15)
+    
+    const maxX = Math.max(0, window.innerWidth - offsetX)
+    const maxY = Math.max(0, window.innerHeight - offsetY)
     const randomX = Math.floor(Math.random() * maxX)
     const randomY = Math.floor(Math.random() * maxY)
     
